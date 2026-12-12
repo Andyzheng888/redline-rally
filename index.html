@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="redline-server" content="live.json">
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#090b0f">
+  <title>REDLINE · 红线竞速 · 中国拉力赛</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/corolla26.webp" as="image">
+  <link rel="preload" href="assets/fonts/exo.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="game-c231eda30506.css">
+  <script src="play-e70a8973c427.js" defer></script>
+  <meta name="description" content="Play REDLINE online. Race 16 custom cars on 7 stages. Join a 2–4 player race or invite friends. 中文 / EN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="REDLINE · 红线竞速">
+  <meta property="og:description" content="Race online with 2–4 drivers. Sprint, Time Trial or Drift Battle. 免费联机 · 中文 / EN">
+  <meta property="og:image" content="https://andyzheng888.github.io/redline-rally/assets/stratos.webp">
+  <meta property="og:image:alt" content="A white Lancia Stratos in a red-lit garage">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="REDLINE · Race online">
+  <meta name="twitter:description" content="16 cars, 7 stages, 3 multiplayer modes. Play in English or Chinese.">
+  <meta name="twitter:image" content="https://andyzheng888.github.io/redline-rally/assets/stratos.webp">
+  </head>
+<body>
+<main id="garage">
+  <div id="showroom" aria-hidden="true">
+    <img src="assets/skyline.webp" data-orbit-src="assets/orbit/skyline.webp" alt="">
+    <img src="assets/supra.webp" data-orbit-src="assets/orbit/supra.webp" alt="">
+    <img src="assets/porsche.webp" data-orbit-src="assets/orbit/porsche.webp" data-orbit-right="assets/orbit/porsche-right.webp" alt="">
+    <img src="assets/rx7.webp" data-orbit-src="assets/orbit/rx7.webp" alt="">
+    <img src="assets/stratos.webp" data-orbit-src="assets/orbit/stratos.webp" data-orbit-right="assets/orbit/stratos-right.webp" alt="">
+    <img src="assets/quattro.webp" data-orbit-src="assets/orbit/quattro.webp" alt="">
+    <img src="assets/impreza.webp" data-orbit-src="assets/orbit/impreza.webp" alt="">
+    <img src="assets/evo.webp" data-orbit-src="assets/orbit/evo.webp" alt="">
+    <img src="assets/peugeot.webp" data-orbit-src="assets/orbit/peugeot.webp" alt="">
+    <img src="assets/yaris.webp" data-orbit-src="assets/orbit/yaris.webp" alt="">
+    <img class="chosen" src="assets/corolla26.webp" data-orbit-src="assets/orbit/corolla26.webp" alt="" fetchpriority="high">
+    <img src="assets/sl500.webp" data-orbit-src="assets/orbit/sl500.webp" alt="">
+    <img src="assets/huracan.webp" data-orbit-src="assets/orbit/huracan.webp" alt="">
+    <img src="assets/pista.webp" data-orbit-src="assets/orbit/pista.webp" alt="">
+    <img src="assets/shelby.webp" data-orbit-src="assets/orbit/shelby.webp" alt="">
+    <img src="assets/cullinan.webp" data-orbit-src="assets/orbit/cullinan.webp" alt="">
+  </div>
+  <header>
+    <div class="identity">
+      <div class="logo"><img src="assets/mark.svg" alt="">REDLINE</div>
+      <button id="driverCard" data-action="driver" title="车手登记与车牌"><span>车手登记</span></button>
+    </div>
+    <nav aria-label="主导航">
+      <button class="active" data-action="garage" aria-current="page"><i data-icon="car"></i>车库</button>
+      <button data-action="tracks"><i data-icon="road"></i>赛道</button>
+      <button data-action="lan" class="netButton"><i data-icon="lan"></i>联机</button>
+      <button data-action="records"><i data-icon="cup"></i>战绩</button>
+    </nav>
+    <div class="tools">
+      <button id="language" data-action="language" lang="en" title="Switch to English">EN</button>
+      <button data-action="rules" aria-label="比赛规则"><i data-icon="help"></i><span>比赛规则</span></button>
+      <em></em>
+      <button data-action="sound" aria-label="静音" id="sound"></button>
+      <button data-action="settings" aria-label="游戏设置" title="游戏设置"><i data-icon="gear"></i></button>
+    </div>
+  </header>
+  <button id="orbitHero" data-action="orbit" title="点击进入 360° 环视" aria-label="环视当前车辆" tabindex="-1"></button>
+  <section id="detail" aria-live="polite"></section>
+  <button id="partner" data-action="team" aria-label="搭档与视角"><i class="portrait"></i>
+    <span><b>副驾 · 林夏</b><small></small></span><i data-icon="right"></i></button>
+  <section class="dock">
+    <div class="vehicles">
+      <div class="subhead"><span class="slashes"></span>
+        <button class="group" data-action="street">改装街车 <small>04</small></button>
+        <button class="group" data-action="rally">拉力传奇 <small>06</small></button>
+        <button class="group" data-action="special">特别改装 <small>06</small></button>
+        <div class="rule"></div><span class="number"><b id="which">11</b> / 16</span>
+        <button data-action="prev" aria-label="上一辆车"><i data-icon="left"></i></button>
+        <button data-action="next" aria-label="下一辆车"><i data-icon="right"></i></button>
+      </div>
+      <div id="cards" aria-label="选择车辆"></div>
+    </div>
+    <div class="launch">
+      <div class="modes" aria-label="选择玩法">
+        <button data-action="trial" aria-pressed="false">拉力计时</button>
+        <button data-action="duel" aria-pressed="true">街头对抗</button>
+        <button data-action="solo" aria-pressed="false">漂移挑战</button>
+      </div>
+      <button data-action="tracks" id="route"></button>
+      <button data-action="start" class="primary start"><i data-icon="flag"></i><span>开始比赛</span><i data-icon="fast"></i></button>
+    </div>
+  </section>
+</main>
+<section id="race" hidden aria-label="比赛">
+  <canvas id="scene"></canvas>
+  <div class="hud">
+    <div class="position"><small id="rankTitle">排名</small><div><strong id="place"></strong><span id="rankUnit"> / 4</span></div></div>
+    <div class="progress">
+      <div><b id="course"></b><span id="distance"></span></div>
+      <div id="line"><div id="fill"></div><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="timer"><span id="time"></span>
+      <button data-action="camera" aria-label="切换视角" title="切换视角 (C)"><i data-icon="camera"></i></button>
+      <button data-action="radio" aria-label="呼叫副驾" title="呼叫副驾 (R)"><i data-icon="radio"></i></button>
+      <button data-action="pause" aria-label="暂停比赛"><i data-icon="pause"></i></button></div>
+    <div id="radioLine" role="status" hidden><i class="portrait"></i><div><small>林夏　/　领航员</small><strong></strong></div></div>
+    <div id="viewName" hidden></div>
+    <div class="dial"><div><span id="speed"></span><small>KM/H</small></div>
+      <div class="gear"><b id="gear"></b><span>GEAR</span></div>
+      <svg id="revs" viewBox="0 0 300 300" aria-hidden="true">
+        <g id="scale"></g>
+        <path id="revRing" fill="none" stroke="currentColor" stroke-width="7" pathLength="100" stroke-dasharray="100" />
+        <path id="needle" d="M 241 150 L 272 147 L 272 153 Z" fill="#ff253f" />
+      </svg>
+      <div class="tach"><b></b></div>
+      <div class="charge"><i data-icon="bolt"></i><span>N₂O</span><div><b id="tank"></b></div></div>
+    </div>
+    <div id="callout"></div><div id="event"></div>
+    <div id="driftHud" hidden><span>DRIFT</span><b></b><small>m</small><i></i></div>
+    <div id="tips"></div>
+    <div id="netboard" hidden></div>
+    <div id="split" hidden></div>
+    <div id="navigator" hidden></div>
+    <div class="touch">
+      <button data-key="left" aria-label="左转"><i data-icon="left"></i></button>
+      <button data-key="right" aria-label="右转"><i data-icon="right"></i></button>
+      <div class="spacer"></div>
+      <button data-key="boost" aria-label="氮气"><i data-icon="bolt"></i></button>
+      <button data-key="drift">漂移</button>
+      <button data-key="brake">刹车</button>
+      <button data-key="gas">油门</button>
+    </div>
+  </div>
+</section>
+<dialog id="orbit" aria-label="车库环视">
+  <div id="orbitStage" tabindex="-1" autofocus></div>
+  <div class="orbitTitle" aria-live="polite">
+    <div><span class="slashes"></span><b id="orbitMake"></b><time id="orbitYear"></time></div>
+    <div id="orbitName"></div>
+  </div>
+  <button id="orbitExit" data-orbit="exit"><i data-icon="left"></i>返回车库</button>
+  <div id="orbitZoom">
+    <button data-orbit="plus" aria-label="放大">＋</button><span id="orbitScale"></span>
+    <button data-orbit="minus" aria-label="缩小">−</button>
+    <button data-orbit="reset" aria-label="复位" title="复位">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+    </button>
+  </div>
+  <div class="orbitFoot">
+    <div id="orbitSwitcher">
+      <button data-orbit="prev" aria-label="上一辆车"><i data-icon="left"></i></button>
+      <div><b id="orbitNumber"></b> / 16</div>
+      <button data-orbit="next" aria-label="下一辆车"><i data-icon="right"></i></button>
+    </div>
+    <div class="orbitViews">
+      <div id="orbitReadout">
+        <button data-orbit="left" aria-label="向左环视"><i data-icon="left"></i></button>
+        <div id="orbitDial"></div><b id="orbitAngle"></b>
+        <button data-orbit="right" aria-label="向右环视"><i data-icon="right"></i></button>
+      </div>
+      <div id="orbitJumps">
+        <button data-orbit="0">车头</button>
+        <button data-orbit="90">左侧</button>
+        <button data-orbit="180">车尾</button>
+        <button data-orbit="270">右侧</button>
+        <button data-orbit="photo">高清原图</button>
+      </div>
+    </div>
+    <button id="orbitPlay" data-orbit="play" aria-pressed="false"><b></b><span>自动环绕</span></button>
+  </div>
+  <div id="orbitHint"></div>
+</dialog>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<noscript>请启用 JavaScript 后开始比赛。</noscript>
+</body>
+</html>
